@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// IDEa: a local, agent-driven code viewer with voice in / voice out.
+// IDE-AI: a local, agent-driven code viewer with voice in / voice out.
 // Zero dependencies. One file is both the server and the CLI the agent calls.
 //
-//   node idea.mjs serve <root> [--port 4517]   run the viewer (run in background)
-//   node idea.mjs open <path> [line]           open a file, optionally scroll to line
-//   node idea.mjs hl <path> <start> [end] [note...]   highlight lines (+ optional note)
-//   node idea.mjs say <text...>                speak + caption (browser TTS)
-//   node idea.mjs tour <steps.json | ->        queue steps, played in sync with speech
-//   node idea.mjs clear                        remove highlights
-//   node idea.mjs listen [seconds=100]         wait for the user's next message (any length)
-//   node idea.mjs state                        what the user is looking at right now
-//   node idea.mjs stop                         shut the server down
+//   node ide-ai.mjs serve <root> [--port 4517]   run the viewer (run in background)
+//   node ide-ai.mjs open <path> [line]           open a file, optionally scroll to line
+//   node ide-ai.mjs hl <path> <start> [end] [note...]   highlight lines (+ optional note)
+//   node ide-ai.mjs say <text...>                speak + caption (browser TTS)
+//   node ide-ai.mjs tour <steps.json | ->        queue steps, played in sync with speech
+//   node ide-ai.mjs clear                        remove highlights
+//   node ide-ai.mjs listen [seconds=100]         wait for the user's next message (any length)
+//   node ide-ai.mjs state                        what the user is looking at right now
+//   node ide-ai.mjs stop                         shut the server down
 //
-// Port: --port or IDEA_PORT env (default 4517) for every command.
+// Port: --port or IDE_AI_PORT env (default 4517) for every command.
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const portIdx = args.indexOf('--port');
-const PORT = Number(portIdx >= 0 ? args.splice(portIdx, 2)[1] : process.env.IDEA_PORT || 4517);
+const PORT = Number(portIdx >= 0 ? args.splice(portIdx, 2)[1] : process.env.IDE_AI_PORT || 4517);
 const [cmd, ...rest] = args;
 
 const IGNORE = new Set(['.git', 'node_modules', 'dist', 'build', 'out', '.next', '.nuxt', '__pycache__',
@@ -172,10 +172,10 @@ function serve(rootArg) {
   });
 
   server.on('error', (e) => {
-    if (e.code === 'EADDRINUSE') { console.log(`IDEa already running on http://127.0.0.1:${PORT}`); process.exit(0); }
+    if (e.code === 'EADDRINUSE') { console.log(`IDE-AI already running on http://127.0.0.1:${PORT}`); process.exit(0); }
     throw e;
   });
-  server.listen(PORT, '127.0.0.1', () => console.log(`IDEa serving ${ROOT}\nOpen http://127.0.0.1:${PORT}`));
+  server.listen(PORT, '127.0.0.1', () => console.log(`IDE-AI serving ${ROOT}\nOpen http://127.0.0.1:${PORT}`));
 }
 
 // ---------------------------------------------------------------- client
@@ -185,7 +185,7 @@ async function call(method, p, body, print = true) {
   try {
     r = await fetch(base + p, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
   } catch {
-    console.error(`IDEa server not running on ${base}. Start it: node idea.mjs serve <root>`);
+    console.error(`IDE-AI server not running on ${base}. Start it: node ide-ai.mjs serve <root>`);
     process.exit(2);
   }
   const out = await r.json();

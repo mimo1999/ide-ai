@@ -1,4 +1,4 @@
-# IDEa: Voice Code Tour
+# IDE-AI: Voice Code Tour
 
 A Claude Code plugin for voice-guided code walkthroughs. Ask Claude to walk you through a
 codebase and it opens a local, IDE-style viewer in your browser. As it explains, it opens
@@ -36,40 +36,40 @@ end, or learning a codebase hands-free.
 ### From the Claude plugin directory
 
 Once the plugin is listed, open Claude Code, run `/plugin`, go to the **Discover** tab,
-search for **IDEa**, and install it.
+search for **IDE-AI**, and install it.
 
 ### From this repository (marketplace)
 
 This repository is also a plugin marketplace. In Claude Code:
 
 ```
-/plugin marketplace add mimo1999/IDEa
-/plugin install idea-voice-tour@idea-voice-tour
+/plugin marketplace add mimo1999/ide-ai
+/plugin install ide-ai@ide-ai
 ```
 
 Or from a terminal:
 
 ```bash
-claude plugin marketplace add mimo1999/IDEa
-claude plugin install idea-voice-tour@idea-voice-tour
+claude plugin marketplace add mimo1999/ide-ai
+claude plugin install ide-ai@ide-ai
 ```
 
-Update later with `claude plugin update idea-voice-tour@idea-voice-tour`.
+Update later with `claude plugin update ide-ai@ide-ai`.
 
 ### As a standalone skill (no plugin)
 
 Copy the skill folder into your personal skills directory:
 
 ```bash
-git clone https://github.com/mimo1999/IDEa.git
-cp -r IDEa/skills/idea ~/.claude/skills/idea
+git clone https://github.com/mimo1999/ide-ai.git
+cp -r ide-ai/skills/tour ~/.claude/skills/tour
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/mimo1999/IDEa.git
-Copy-Item -Recurse IDEa\skills\idea "$HOME\.claude\skills\idea"
+git clone https://github.com/mimo1999/ide-ai.git
+Copy-Item -Recurse ide-ai\skills\tour "$HOME\.claude\skills\tour"
 ```
 
 ## Usage
@@ -78,7 +78,7 @@ Open Claude Code in the project you want to explore and ask for a tour, for exam
 
 > Walk me through this repo.
 
-You can also invoke the skill directly with `/idea-voice-tour:idea` (or `/idea` when
+You can also invoke the skill directly with `/ide-ai:tour` (or `/tour` when
 installed as a standalone skill).
 
 Claude then:
@@ -122,7 +122,7 @@ Say or type "stop", "that's all", or "end session". Claude shuts the viewer serv
    |    \                                  |
    |     chat (Win+H / typing) ----------> |  reads code with its normal tools
    |                                       |
-   |                         node idea.mjs open / hl / say / tour / listen
+   |                         node ide-ai.mjs open / hl / say / tour / listen
    v                                       v
  Browser viewer  <--- events ---  local server (127.0.0.1:4517)
    |  highlights, notes, captions          ^
@@ -130,15 +130,15 @@ Say or type "stop", "that's all", or "end session". Claude shuts the viewer serv
    +---- questions, selection -------------+
 ```
 
-- `skills/idea/SKILL.md` tells Claude how to run a session: how to start the viewer, how to
+- `skills/tour/SKILL.md` tells Claude how to run a session: how to start the viewer, how to
   answer in spoken style, and how to keep a background listener armed for browser questions.
-- `skills/idea/scripts/idea.mjs` is both the local server and the CLI Claude calls. It has
+- `skills/tour/scripts/ide-ai.mjs` is both the local server and the CLI Claude calls. It has
   no dependencies.
-- `skills/idea/assets/index.html` is the viewer page.
+- `skills/tour/assets/index.html` is the viewer page.
 
 ### CLI reference
 
-All commands accept `--port N` (or the `IDEA_PORT` environment variable; default 4517).
+All commands accept `--port N` (or the `IDE_AI_PORT` environment variable; default 4517).
 
 | Command | Effect |
 |---|---|
@@ -205,7 +205,7 @@ Without internet access the viewer still works, with system fonts, no icons, and
 | "Speech recognition needs Chrome or Edge" | Use Chrome or Edge, or type instead. |
 | Mic error `not-allowed` | Allow microphone access for `127.0.0.1` in the browser's site settings. |
 | Viewer shows "reconnecting" | The server stopped. Ask Claude to restart the tour. |
-| Port 4517 is in use | Ask Claude to use another port, or set `IDEA_PORT`. |
+| Port 4517 is in use | Ask Claude to use another port, or set `IDE_AI_PORT`. |
 | On a voice call, Claude repeats itself | The call's mic is picking up the narration. Use headphones or mute the viewer. |
 
 ## Development
@@ -225,8 +225,8 @@ claude plugin validate . --strict
 Run the viewer by hand:
 
 ```bash
-node skills/idea/scripts/idea.mjs serve /path/to/project
-node skills/idea/scripts/idea.mjs say "Hello from IDEa"
+node skills/tour/scripts/ide-ai.mjs serve /path/to/project
+node skills/tour/scripts/ide-ai.mjs say "Hello from IDE-AI"
 ```
 
 ## License
