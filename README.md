@@ -33,14 +33,12 @@ end, or learning a codebase hands-free.
 
 ## Installation
 
-### From the Claude plugin directory
+IDE-AI is distributed through its own plugin marketplace: this repository. Installing takes
+two commands and needs no account or review.
 
-Once the plugin is listed, open Claude Code, run `/plugin`, go to the **Discover** tab,
-search for **IDE-AI**, and install it.
+### 1. Install for yourself
 
-### From this repository (marketplace)
-
-This repository is also a plugin marketplace. In Claude Code:
+In a Claude Code session:
 
 ```
 /plugin marketplace add mimo1999/ide-ai
@@ -54,23 +52,72 @@ claude plugin marketplace add mimo1999/ide-ai
 claude plugin install ide-ai@ide-ai
 ```
 
-Update later with `claude plugin update ide-ai@ide-ai`.
+Then run `/reload-plugins` (or restart Claude Code). Check that it loaded: run `/plugin`,
+open the **Installed** tab, and look for **ide-ai**. The skill is available as `/ide-ai:tour`.
 
-### As a standalone skill (no plugin)
+The plugin is installed for your user, so it works in every project you open.
 
-Copy the skill folder into your personal skills directory:
+### 2. Install for a single project
+
+To enable it only in one repository, add `--scope project` (shared with everyone who uses
+that repository) or `--scope local` (just you, in that repository):
 
 ```bash
-git clone https://github.com/mimo1999/ide-ai.git
-cp -r ide-ai/skills/tour ~/.claude/skills/tour
+claude plugin install ide-ai@ide-ai --scope project
 ```
 
-On Windows (PowerShell):
+### 3. Set it up for your whole team
 
-```powershell
-git clone https://github.com/mimo1999/ide-ai.git
-Copy-Item -Recurse ide-ai\skills\tour "$HOME\.claude\skills\tour"
+Commit this to your repository's `.claude/settings.json` so teammates are offered the
+marketplace automatically:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ide-ai": {
+      "source": { "source": "github", "repo": "mimo1999/ide-ai" }
+    }
+  },
+  "enabledPlugins": {
+    "ide-ai@ide-ai": true
+  }
+}
 ```
+
+Each teammate gets the marketplace once they accept Claude Code's workspace trust prompt for
+the folder. Enabling a plugin in settings doesn't download it, so each teammate runs the
+install once per clone:
+
+```bash
+claude plugin install ide-ai@ide-ai --scope project
+```
+
+### Updating
+
+```bash
+claude plugin update ide-ai@ide-ai
+```
+
+To update automatically, run `/plugin`, open the **Marketplaces** tab, select **ide-ai**, and
+turn on auto-update. It is off by default for third-party marketplaces.
+
+### Uninstalling
+
+```bash
+claude plugin uninstall ide-ai@ide-ai
+claude plugin marketplace remove ide-ai
+```
+
+Use `claude plugin disable ide-ai@ide-ai` to turn it off without removing it.
+
+### Without the plugin system
+
+You can also copy the skill folder by hand. Download this repository (the green **Code**
+button on GitHub, then **Download ZIP**), and copy `skills/tour` into your personal skills
+folder: `~/.claude/skills/tour` on macOS and Linux, or `%USERPROFILE%\.claude\skills\tour` on
+Windows. It is then available as `/tour`. You update it by copying again.
+
+If you installed the plugin, don't also keep a hand-copied version, or the skill loads twice.
 
 ## Usage
 
@@ -201,6 +248,7 @@ Without internet access the viewer still works, with system fonts, no icons, and
 
 | Problem | Fix |
 |---|---|
+| `/ide-ai:tour` not found after installing | Run `/reload-plugins` or restart Claude Code. Check `/plugin`, **Installed** tab, and its **Errors** tab. |
 | No sound | Click **Start session** in the viewer; check the **Voice** button isn't muted. |
 | "Speech recognition needs Chrome or Edge" | Use Chrome or Edge, or type instead. |
 | Mic error `not-allowed` | Allow microphone access for `127.0.0.1` in the browser's site settings. |
