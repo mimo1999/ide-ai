@@ -233,4 +233,4 @@ node skills/tour/scripts/ide-ai.mjs say "Hello from IDE-AI"
 
 [MIT](LICENSE)
 
-Icons by [Phosphor Icons](https://phosphoricons.com) (MIT), including the plugin icon.
+Icons by [Phosphor Icons](https://phosphoricons.com) (MIT), including the plugin icon. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party licenses.
