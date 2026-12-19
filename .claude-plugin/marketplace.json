@@ -1,0 +1,16 @@
+{
+  "name": "idea-voice-tour",
+  "description": "IDEa: voice-guided code walkthroughs for Claude Code.",
+  "owner": {
+    "name": "Maitreya Mohapatra",
+    "url": "https://github.com/mimo1999"
+  },
+  "plugins": [
+    {
+      "name": "idea-voice-tour",
+      "source": "./",
+      "description": "Voice-guided code walkthroughs in a local browser code viewer.",
+      "category": "development"
+    }
+  ]
+}

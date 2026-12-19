@@ -1,0 +1,14 @@
+{
+  "name": "idea-voice-tour",
+  "displayName": "IDEa: Voice Code Tour",
+  "version": "0.1.0",
+  "description": "Voice-guided code walkthroughs. Claude opens a local browser code viewer, highlights the lines it is explaining, and narrates out loud while you ask questions by voice or text.",
+  "author": {
+    "name": "Maitreya Mohapatra",
+    "url": "https://github.com/mimo1999"
+  },
+  "homepage": "https://github.com/mimo1999/IDEa",
+  "repository": "https://github.com/mimo1999/IDEa",
+  "license": "MIT",
+  "keywords": ["code-tour", "walkthrough", "voice", "text-to-speech", "speech-to-text", "onboarding", "code-viewer"]
+}

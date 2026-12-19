@@ -1,6 +1,6 @@
 ---
 name: idea
-description: Voice-guided code walkthrough in a browser IDE. Launches a local web viewer of a codebase (file tree + syntax-highlighted code), listens to the user by speech-to-text, and lets the agent open files, scroll, highlight line ranges with notes, and narrate aloud with text-to-speech. Use when the user asks to be walked through, toured, guided or taught a codebase visually or by voice ("walk me through this repo", "explain this code to me in the IDE", "voice code tour", "/idea").
+description: Voice-guided code walkthrough in a browser IDE. Launches a local web viewer of a codebase (file tree + syntax-highlighted code), listens to the user by speech-to-text, and lets the agent open files, scroll, highlight line ranges with notes, and narrate aloud with text-to-speech. Use when the user asks to be walked through, toured, guided or taught a codebase visually or by voice ("walk me through this repo", "explain this code to me in the IDE", "voice code tour").
 ---
 
 # IDEa: voice-guided code tours
@@ -10,16 +10,16 @@ typing); you read the code with your normal tools, then show it to them: open fi
 highlight lines, attach notes, and answer out loud through the browser's voice. All control goes through one CLI:
 
 ```
-node "<SKILL_DIR>/scripts/idea.mjs" <command>
+node "${CLAUDE_SKILL_DIR}/scripts/idea.mjs" <command>
 ```
 
-`<SKILL_DIR>` is this skill's base directory (printed when the skill loads). Node 18+.
+`${CLAUDE_SKILL_DIR}` is filled in by Claude Code with this skill's folder. Node 18+.
 No install step. Port defaults to 4517; override with `--port N` or `IDEA_PORT`.
 
 ## 1. Start
 
 1. Start the server **in the background** (Bash `run_in_background: true`), rooted at the repo to explore:
-   `node "<SKILL_DIR>/scripts/idea.mjs" serve "<repo root>"`
+   `node "${CLAUDE_SKILL_DIR}/scripts/idea.mjs" serve "<repo root>"`
    Running it twice is harmless (it reports "already running").
 2. Open `http://127.0.0.1:4517` in the user's **real Chrome or Edge**, not an in-app browser
    pane (those usually can't use the microphone). Windows: `start "" http://127.0.0.1:4517`,
@@ -94,7 +94,7 @@ The browser runs steps **in order and waits for each `say` to finish**, so highl
 stay in sync with narration. Send the whole explanation as one tour:
 
 ```bash
-node "<SKILL_DIR>/scripts/idea.mjs" tour - <<'EOF'
+node "${CLAUDE_SKILL_DIR}/scripts/idea.mjs" tour - <<'EOF'
 [
   {"path": "src/server.ts", "hl": [12, 30], "note": "Request entry point", "say": "Every request lands here first."},
   {"hl": [41, 47], "say": "Auth runs before any route, and rejects missing tokens with a 401."},
