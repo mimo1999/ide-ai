@@ -1,5 +1,7 @@
 # IDE-AI: Voice Code Tour
 
+[![License: MIT](https://img.shields.io/github/license/mimo1999/ide-ai)](LICENSE) [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmimo1999%2Fide-ai%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#installation) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](skills/tour/scripts/ide-ai.mjs)
+
 A Claude Code plugin for voice-guided code walkthroughs. Ask Claude to walk you through a
 codebase and it opens a local, IDE-style viewer in your browser. As it explains, it opens
 the right files, scrolls to the right place, highlights the exact lines it is talking
