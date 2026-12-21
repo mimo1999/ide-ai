@@ -87,6 +87,9 @@
   .l { display: flex; white-space: pre; padding-right: 32px; position: relative; transition: background-color .35s var(--ease); }
   .l .n { width: 64px; flex: none; text-align: right; padding-right: 20px; color: var(--faint); user-select: none; font-variant-numeric: tabular-nums; transition: color .35s; }
   .l:hover .n { color: var(--dim); }
+  /* the line the user clicked: neutral, because amber belongs to the guide */
+  .l.at { background: rgba(230, 227, 220, .11); }
+  .l.at .n { color: var(--text); }
   .l.hl { background: linear-gradient(90deg, rgba(240, 178, 78, .16), var(--lamp-soft) 40%, rgba(240, 178, 78, .05)); }
   .l.hl .n { color: var(--lamp); }
   /* gutter tick: a 1px lamp line inside the gutter, not a border on the row */
@@ -102,6 +105,7 @@
   @keyframes note-in { from { opacity: 0; transform: translateY(-6px); filter: blur(2px); } }
 
   #empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px; }
+  #empty[hidden] { display: none; }
   .welcome { max-width: 520px; }
   .welcome h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
   .welcome p { margin: 0 0 24px; color: var(--dim); font-size: 15px; line-height: 1.6; }
@@ -316,7 +320,7 @@ async function openFile(p) {
   state.lines = splitLines(html);
   $('#code').innerHTML = state.lines.map((l, i) => `<div class="l" data-n="${i + 1}"><span class="n">${i + 1}</span><span>${l || ' '}</span></div>`).join('');
   $('#empty').hidden = true;
-  state.file = data.path; state.sel = null;
+  state.file = data.path; state.sel = null; state.at = null;
   const parts = data.path.split('/');
   $('#crumbs').innerHTML = parts.slice(0, -1).map((p) => esc(p) + '<span class="sep">/</span>').join('') + `<b>${esc(parts.at(-1))}</b>`;
   document.querySelectorAll('#tree .f.active').forEach((a) => a.classList.remove('active'));
@@ -361,6 +365,7 @@ function view() {
   const main = $('#main');
   if (state.file) v.visible = [Math.max(1, Math.floor(main.scrollTop / 20)), Math.floor((main.scrollTop + main.clientHeight) / 20)];
   if (state.sel) v.selection = state.sel;
+  if (state.at) v.line = state.at;
   return v;
 }
 // Remember the last code selection, so it survives focusing the text box.
@@ -368,10 +373,34 @@ function trackSelection() {
   const sel = getSelection();
   if (!sel || !$('#code').contains(sel.anchorNode)) return;
   if (sel.isCollapsed) { state.sel = null; return; }
-  const n = (node) => +((node.nodeType === 1 ? node : node.parentElement)?.closest('.l')?.dataset.n || 0);
-  const [s, e] = [n(sel.anchorNode), n(sel.focusNode)].sort((x, y) => x - y);
-  state.sel = { start: s, end: e, text: sel.toString().slice(0, 1500) };
+  // The ends can sit outside a line (a note, the padding), so ask which lines the range covers.
+  const range = sel.getRangeAt(0);
+  const lines = [...document.querySelectorAll('#code .l')].filter((l) => range.intersectsNode(l));
+  // A triple-click can end at column 0 of the next line; that line isn't selected.
+  if (lines.length > 1) {
+    const tail = document.createRange();
+    tail.setStart(lines.at(-1).lastElementChild, 0);
+    tail.setEnd(range.endContainer, range.endOffset);
+    if (!tail.toString()) lines.pop();
+  }
+  if (!lines.length) { state.sel = null; return; }
+  state.sel = { start: +lines[0].dataset.n, end: +lines.at(-1).dataset.n, text: sel.toString().slice(0, 1500) };
+  markLine(null);
 }
+// The clicked line, so "explain this" has a target without a selection.
+function markLine(n) {
+  document.querySelector('#code .l.at')?.classList.remove('at');
+  state.at = n;
+  if (n) lineEl(n).classList.add('at');
+}
+$('#code').addEventListener('click', (e) => {
+  const l = e.target.closest('.l');
+  // Clicking inside a selection clears it only after this event, so check on the next tick.
+  if (l) setTimeout(() => {
+    if (!l.isConnected || !getSelection().isCollapsed) return;
+    state.sel = null; markLine(+l.dataset.n); report();
+  });
+});
 let reportTimer;
 function report() {
   clearTimeout(reportTimer);

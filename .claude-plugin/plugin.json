@@ -1,7 +1,7 @@
 {
   "name": "ide-ai",
   "displayName": "IDE-AI: Voice Code Tour",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Voice-guided code walkthroughs. Claude opens a local browser code viewer, highlights the lines it is explaining, and narrates out loud while you ask questions by voice or text.",
   "author": {
     "name": "Maitreya Mohapatra",

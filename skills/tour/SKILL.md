@@ -44,9 +44,17 @@ The user talks to **you, in the chat**, and you answer by driving the viewer and
   3. In the chat, write only a short text version (a sentence or two, plus file:line refs),
      not a second, longer explanation. The spoken version is the main answer.
   4. End your turn normally. The tour keeps playing in the browser after your turn ends.
-- **"This" / "here":** run `state` first when the user points at something. `view.file`,
-  `view.visible` (lines on screen) and `view.selection` (`start`, `end`, `text`) say what
-  they mean.
+- **"This" / "here":** run `state` first when the user points at something in chat. A message
+  from `listen` carries its own `view`, saved when they asked, so use that one instead.
+  In `view.file`, take the first of these that is set:
+  1. `view.selection` (`start`, `end`, `text`): the code they selected. `text` stops at
+     1500 characters, so Read the lines when it's longer.
+  2. `view.line`: the line they clicked. Explain that line, or the statement it belongs to.
+  3. Neither: `view.visible` is only the lines on screen. If one function or block clearly
+     fits, explain it and say which you picked. Otherwise ask them to click a line.
+
+  Read around the target, and the definitions it uses, before you answer. The snippet alone
+  rarely says why the code is there.
 - **Browser input wakes you.** The page's mic button and text box still work. Between
   turns nothing of yours is running, so keep exactly one background listener armed:
   - Before ending **every** turn, check the last command output (or run `state`). If

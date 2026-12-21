@@ -72,7 +72,7 @@ function serve(rootArg) {
 
   const deliver = (msg) => {
     const w = waiters.shift();
-    if (w) { clearTimeout(w.timer); send(w.res, 200, { ...msg, view: viewState }); }
+    if (w) { clearTimeout(w.timer); send(w.res, 200, msg); }
     else inbox.push(msg);
   };
 
@@ -135,7 +135,7 @@ function serve(rootArg) {
       if (req.method === 'POST' && url.pathname === '/api/message') {
         const { text, view } = await readBody(req);
         if (view) viewState = view;
-        if (typeof text === 'string' && text.trim()) deliver({ text: text.trim().slice(0, 4000), at: new Date().toISOString() });
+        if (typeof text === 'string' && text.trim()) deliver({ text: text.trim().slice(0, 4000), at: new Date().toISOString(), view: viewState });
         return send(res, 200, { ok: true });
       }
       if (req.method === 'POST' && url.pathname === '/api/state') {
@@ -148,7 +148,7 @@ function serve(rootArg) {
 
       if (req.method === 'GET' && url.pathname === '/api/listen') {
         const secs = Math.min(Number(url.searchParams.get('timeout')) || 100, 290);
-        if (inbox.length) return send(res, 200, { ...inbox.shift(), view: viewState });
+        if (inbox.length) return send(res, 200, inbox.shift());
         const w = { res, timer: setTimeout(() => {
           waiters.splice(waiters.indexOf(w), 1);
           send(res, 200, { text: null, timeout: true, viewers: clients.size });

@@ -22,8 +22,8 @@ end, or learning a codebase hands-free.
   highlight waits for the narration before it to finish.
 - **Listens to you.** Hold Space (or the mic button) to ask a question by voice, or type it.
   Speaking interrupts the narration immediately.
-- **Understands "this".** Select code in the viewer and ask "what does this do?". Claude
-  receives the file, line numbers, and selected text.
+- **Understands "this".** Click a line or select code in the viewer and ask "what does this do?".
+  Claude receives the file, line numbers, and selected text.
 - **Wakes Claude from the browser.** A question asked in the viewer reaches Claude even when
   you are not typing in the chat.
 
@@ -153,7 +153,7 @@ you interact with the page.
 - **Next** skips the current narration step, or asks Claude to continue the walkthrough.
 - **Speed** sets the narration rate (1x to 1.5x).
 - **Voice** mutes narration. Captions still appear, and tours advance at reading speed.
-- Selecting code and then asking about it sends your selection along with the question.
+- Clicking a line or selecting code, then asking about it, sends that spot along with the question.
 
 ### Hands-free mode
 
